@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oria · 3 个月运营规划（团队同步）2026 Q3</title>
+<style>
+  :root{
+    --lime:#E1FF00; --lime-mid:#C8E600; --lime-dark:#7A8C00; --lime-light:#F0FF80;
+    --black:#0A0A0A; --white:#FFFFFF; --gray-bg:#F0F0F0; --gray:#797979; --slate:#7B87A0;
+    --red:#CC0000; --green:#008F00; --blue:#005392;
+    --font:"Arial","Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#e9e9e9;font-family:var(--font);color:var(--black);line-height:1.5}
+  .page{max-width:1000px;margin:0 auto;background:var(--white);box-shadow:0 0 50px rgba(0,0,0,.25)}
+  /* sticky nav */
+  .nav{position:sticky;top:0;z-index:30;background:var(--black);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 28px;font-size:13px;flex-wrap:wrap}
+  .nav .brand{font-weight:800;color:var(--lime);letter-spacing:.5px}
+  .nav a{color:#cfcfcf;text-decoration:none;font-weight:700}
+  .nav a:hover{color:var(--lime)}
+  /* hero */
+  .hero{background:var(--black);color:#fff;padding:54px 48px 48px}
+  .hero .kicker{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--lime)}
+  .hero h1{font-size:42px;font-weight:800;line-height:1.1;margin:12px 0 14px;letter-spacing:-.5px}
+  .hero h1 span{color:var(--lime)}
+  .hero .sub{color:var(--slate);font-size:16px}
+  .hero .lines{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero .lines .tag{border:1px solid #333;border-radius:6px;padding:8px 12px;font-size:13px;color:#ddd}
+  .hero .lines .tag b{color:var(--lime)}
+  .hero .lines .tag.kyc b{color:#fff}
+  .hero .sig{margin-top:22px;color:var(--lime);font-weight:800;letter-spacing:.5px}
+  /* group band */
+  .group{background:var(--black);color:#fff;padding:16px 48px;margin-top:0}
+  .group .g{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--lime)}
+  .group h2{font-size:24px;font-weight:800;margin-top:2px}
+  /* chapter */
+  .ch{padding:30px 48px;border-bottom:1px solid #eee}
+  .ch:nth-of-type(even){background:#fbfbfb}
+  .chhead{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--black);padding-bottom:10px;margin-bottom:16px}
+  .chhead .no{font-size:13px;font-weight:800;color:var(--lime-dark);letter-spacing:1px;white-space:nowrap}
+  .chhead h3{font-size:22px;font-weight:800;line-height:1.15}
+  .lead{font-size:15.5px;line-height:1.6;margin-bottom:14px}
+  p{font-size:15px;line-height:1.6;margin-bottom:10px}
+  .hl{background:var(--lime);padding:0 .2em;font-weight:700}
+  b,strong{font-weight:800}
+  .cols{display:flex;gap:26px;flex-wrap:wrap}
+  .cols .c{flex:1;min-width:280px}
+  .pill{display:inline-block;background:var(--black);color:var(--lime);font-size:12px;font-weight:700;padding:3px 11px;border-radius:20px;letter-spacing:.5px;margin-bottom:8px}
+  .pill.kyc{background:var(--blue);color:#fff}
+  ul{list-style:none;margin:4px 0 10px}
+  ul li{position:relative;padding-left:18px;margin-bottom:7px;font-size:15px;line-height:1.55}
+  ul li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--lime);border-radius:50%}
+  table{border-collapse:collapse;width:100%;margin:10px 0 12px}
+  th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #e3e3e3;font-size:14.5px}
+  thead th{background:var(--black);color:#fff;font-weight:700;border:none}
+  tbody tr:nth-child(even){background:#f4f4f4}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.total td{font-weight:800;border-top:2px solid var(--black);background:var(--lime-light)}
+  .stats{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
+  .stats .s{flex:1;min-width:180px;background:var(--black);color:#fff;padding:16px 18px;border-radius:4px}
+  .stats .s .v{font-size:30px;font-weight:800;color:var(--lime);line-height:1}
+  .stats .s .l{font-size:13px;color:var(--slate);margin-top:6px}
+  .cards{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+  .card{flex:1;min-width:260px;background:var(--gray-bg);border-top:5px solid var(--lime);padding:16px;border-radius:3px}
+  .card h4{font-size:16px;font-weight:800;margin-bottom:6px}
+  .card p{font-size:14.5px;margin-bottom:0}
+  .note{background:#fff8c4;border-left:4px solid var(--lime-dark);padding:12px 14px;font-size:14px;margin:12px 0;border-radius:0 4px 4px 0}
+  .note.open{background:#eef3f8;border-left-color:var(--blue)}
+  .ch,.group{scroll-margin-top:56px}
+  .toclist{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+  .tocgrp{font-size:12px;font-weight:800;color:var(--lime-dark);letter-spacing:1px;margin:14px 0 4px;text-transform:uppercase}
+  .tocitem{display:flex;align-items:baseline;gap:12px;padding:7px 10px;text-decoration:none;color:var(--black);border-bottom:1px solid #eee;border-radius:3px}
+  .tocitem:hover{background:var(--lime-light)}
+  .tocitem .tn{font-weight:800;color:var(--lime-dark);min-width:18px}
+  .tocitem .tt{font-size:15px;font-weight:700}
+  .footer{background:var(--black);color:#fff;padding:40px 48px;text-align:left}
+  .footer h2{font-size:38px;font-weight:800;line-height:1.1}
+  .footer h2 span{color:var(--lime)}
+  .footer p{color:var(--slate);font-size:15px;margin-top:10px}
+  .footer .small{color:#666;font-size:12px;margin-top:18px}
+  @media (max-width:680px){
+    .hero,.group,.ch,.footer,.nav{padding-left:22px;padding-right:22px}
+    .hero h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <div class="nav">
+    <span class="brand">● Oria</span>
+    <a href="#toc">目录</a>
+    <a href="#overview">总目标</a>
+    <a href="#ochain">链上 OChain</a>
+    <a href="#oria">Oria(KYC)</a>
+    <a href="#assets">资产端</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker">Team Sync · 3-Month Operating Plan · 2026 Q3</div>
+    <h1>资金端 × 资产端<br><span>3 个月运营规划</span></h1>
+    <div class="sub">2026.07.01 – 2026.09.30　|　资金端 60% · 资产端 40%　|　$10M 全外部真实 AUM</div>
+    <div class="lines">
+      <div class="tag"><b>OChain</b>　链上 · 无许可 · 免 KYC（DeFi 产品）</div>
+      <div class="tag kyc"><b>Oria</b>　需 KYC（从 OChain 池买入再转售）</div>
+    </div>
+    <div class="sig">Grow Boundlessly!</div>
+  </div>
+
+  <!-- TOC -->
+  <div class="ch" id="toc">
+    <div class="chhead"><span class="no">目录</span><h3>总目录</h3></div>
+    <div class="toclist">
+      <a class="tocitem" href="#overview"><span class="tn">0</span><span class="tt">总目标与北极星</span></a>
+      <div class="tocgrp">资金端 · 链上 OChain（免 KYC）</div>
+      <a class="tocitem" href="#ch1"><span class="tn">1</span><span class="tt">Web3 Treasury（$7M，机构主引擎）</span></a>
+      <a class="tocitem" href="#ch2"><span class="tn">2</span><span class="tt">币圈达人营销（Crypto KOL）</span></a>
+      <a class="tocitem" href="#ch3"><span class="tn">3</span><span class="tt">OChain 链上资金池 · 发币贴息</span></a>
+      <div class="tocgrp">资金端 · Oria（需 KYC）</div>
+      <a class="tocitem" href="#ch4"><span class="tn">4</span><span class="tt">Referral · 体验金</span></a>
+      <a class="tocitem" href="#ch5"><span class="tn">5</span><span class="tt">2C 投放（钱包）</span></a>
+      <a class="tocitem" href="#ch6"><span class="tn">6</span><span class="tt">泛生活达人营销（Lifestyle KOL）</span></a>
+      <div class="tocgrp">资产端</div>
+      <a class="tocitem" href="#ch7"><span class="tn">7</span><span class="tt">资产接入与分层（墨西哥私募信贷）</span></a>
+      <a class="tocitem" href="#ch8"><span class="tn">8</span><span class="tt">产品矩阵（自有 + 美债 + Apollo/Figure）</span></a>
+      <a class="tocitem" href="#ch9"><span class="tn">9</span><span class="tt">EX.IO 发行占壳</span></a>
+    </div>
+  </div>
+
+  <!-- CH0 -->
+  <div class="ch" id="overview">
+    <div class="chhead"><span class="no">总览</span><h3>0 · 总目标与北极星</h3></div>
+    <p class="lead">冷启动、还没有投资人。逻辑：<b>内部资产已就位、无需说服，但外部资产方没看到真实投资人和申赎记录就不愿接入</b>——先在资金端发力跑出种子业绩，再撬动外部资产规模。资金先行是"做资产"的前置。</p>
+    <div class="stats">
+      <div class="s"><div class="v">$10M</div><div class="l">90 天末外部真实 AUM（北极星）</div></div>
+      <div class="s"><div class="v">零损失</div><div class="l">3 个月链上真实申赎、100% 兑付</div></div>
+      <div class="s"><div class="v">$200k/年</div><div class="l">退出 Q3 毛利差 run-rate</div></div>
+    </div>
+    <div class="cols">
+      <div class="c">
+        <span class="pill">AUM 构成（按两条产品线，全外部）</span>
+        <table>
+          <thead><tr><th>端</th><th>来源</th><th class="num">AUM</th></tr></thead>
+          <tbody>
+            <tr><td>OChain</td><td>Web3 Treasury</td><td class="num">$7.0M</td></tr>
+            <tr><td>OChain</td><td>链上散户（币圈达人）</td><td class="num">$1.0M</td></tr>
+            <tr><td>Oria</td><td>Referral 身边人</td><td class="num">$1.0M</td></tr>
+            <tr><td>Oria</td><td>2C 钱包</td><td class="num">$1.0M</td></tr>
+            <tr class="total"><td colspan="2">合计 = 北极星</td><td class="num">$10.0M</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c">
+        <span class="pill">两条产品线</span>
+        <ul>
+          <li><b>OChain</b>（链上·无许可·<b>免 KYC</b>）≈ $8M：主引擎，资产在此池。</li>
+          <li><b>Oria</b>（<b>需 KYC</b>）≈ $2M：从 OChain 池买入再转售；练手 + 品牌 + 用户基数。</li>
+          <li>收益 = 杠铃：机构大 AUM 薄利 / 散户小 AUM 厚利。<b>Q3 看业绩与关系，非利润。</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP: OChain -->
+  <div class="group" id="ochain"><div class="g">资金端 · 链上 OChain</div><h2>免 KYC · DeFi 产品</h2></div>
+
+  <!-- CH1 -->
+  <div class="ch" id="ch1">
+    <div class="chhead"><span class="no">OChain · 1</span><h3>Web3 Treasury（机构主引擎，$7M）</h3></div>
+    <p class="lead">BD web3 项目金库（稳定币储备）接进来做理财——AUM 大头与引擎，走 <b>OChain（免 KYC）直连</b>。</p>
+    <div class="cols">
+      <div class="c">
+        <span class="pill">凭什么选我们（而非 BUIDL/Ondo）</span>
+        <ul>
+          <li><b>收益更高：我们有 1 个月期产品</b>，显著高于纯美债平台（~4–5%）——核心钩子。</li>
+          <li><b>XYF 上市公司背书</b>：真实可问责对手方，强过匿名 DeFi。</li>
+          <li><b>亚洲/中文 web3 人脉</b>：美国玩家够不着的暖网络。</li>
+          <li>白手套：定制条款、专属对接、链上透明可查。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="pill">产品 · 风控 · 来源</span>
+        <ul>
+          <li>主推 <b>1 个月期产品</b>（短久期=可接受流动性 + 高收益）。</li>
+          <li><b>赎回 notice（7–30 天）</b> + 单一 treasury 占比上限，防 smart money 挤兑。</li>
+          <li>来源 = 创始人引荐 / 社群合作 / 冷 BD，<b>先锁候选、分散多家</b>。</li>
+        </ul>
+        <div class="note open"><b>最大单点风险：</b>$7M 集中在少数几家，BD 进行中，尽快锁定并分散。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH2 -->
+  <div class="ch" id="ch2">
+    <div class="chhead"><span class="no">OChain · 2</span><h3>币圈达人营销（Crypto KOL）</h3></div>
+    <p class="lead">面向 OChain 的链上原生 / treasury-adjacent 人群，用币圈达人做内容获客。</p>
+    <div class="cols">
+      <div class="c">
+        <span class="pill">平台 · 口径</span>
+        <ul>
+          <li><b>平台</b>：X（Crypto Twitter）/ Telegram / YouTube 加密频道 / 链上数据社群（DeBank）。</li>
+          <li><b>口径</b>：RWA 赛道叙事、真实收益"链上可查"、发币贴息/积分预期、与加密低相关；专业、重数据透明、给 alpha 感。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="pill">打法 · 目标</span>
+        <ul>
+          <li>投研型 KOL 发赛道分析/收益拆解 + AMA / Spaces / 社群路演。</li>
+          <li>发币贴息/积分带码联动（达人码 = 额外积分/加息）。</li>
+          <li>付费推广 + 收益分成 affiliate + 养 alpha 群沉淀链上用户。</li>
+          <li><b>目标</b>：合格链上存款 / TVL（懂行的黏性资金）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><b>结算：</b>单层 affiliate（CPA + 小尾随，按入金且留存计；达人带专属码、Oria 直接结算）。</div>
+  </div>
+
+  <!-- CH3 -->
+  <div class="ch" id="ch3">
+    <div class="chhead"><span class="no">OChain · 3</span><h3>OChain 链上资金池 · 发币贴息</h3></div>
+    <p class="lead"><b>OChain = Oria 的链上无许可层（DeFi、免 KYC）</b>，主引擎承载：资产全进 OChain 池，Oria（KYC 层）在池上买入再转售给 KYC 用户。链上获客大概率走 <b>发币贴息</b>：发平台代币、对早期资金做收益补贴把 TVL 做起来；代币 = 贴息工具 + 社群/治理与生态叙事抓手。</p>
+    <span class="pill">设计三要点</span>
+    <ul>
+      <li><b>成本可控可封顶</b>：设激励池上限与释放曲线，别让补贴失控。</li>
+      <li><b>过滤热钱</b>：代币激励天然吸引"挖提卖"，用锁仓 / 线性释放 / 与留存挂钩留住黏性资金。</li>
+      <li><b>分层叙事</b>：代币激励面向链上人群；对老钱 / treasury 仍以真实收益 + 业绩记录为主，别让币味盖过稳健人设。</li>
+    </ul>
+    <div class="note open"><b>提一嘴（敞口须知）：</b>OChain 无许可版对所有人开放（含美国人），中美地理围栏只挡得住 Oria（KYC）版；私募信贷代币经无许可池给到美国人是美证券法敞口，前期接受但要心里有数。</div>
+  </div>
+
+  <!-- GROUP: Oria -->
+  <div class="group" id="oria"><div class="g">资金端 · Oria</div><h2>需 KYC</h2></div>
+
+  <!-- CH4 -->
+  <div class="ch" id="ch4">
+    <div class="chhead"><span class="no">Oria · 4</span><h3>Referral · 体验金</h3></div>
+    <p class="lead">面向身边人和真实散户的高质量获客（KYC 用户），跑高利差产品。</p>
+    <div class="cols">
+      <div class="c">
+        <span class="pill kyc">体验金机制（已定口径）</span>
+        <ul>
+          <li><b>$20,000 体验金</b>做钩子，7 天收益（按 8%）归用户；<b>需自投 ≥$200</b>、不可提前赎回。</li>
+          <li>平台每人真实现金支出 = $20,000×8%×7/365 ≈ <b>$30.7</b>（一次性、有确定上限）。</li>
+          <li>本金 + 体验金收益锁到第 30 天才可提、自动 roll 进主产品，否则第 8 天被提走、AUM 留不住。</li>
+          <li><b>设发放人数硬上限</b>：预算 ÷ $30.7 = 封顶人数。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="pill">种子层 · 结算</span>
+        <ul>
+          <li>身边人杠铃（创始 / 配置者 / 社区三档）+ 转化进 Oria 的真实散户。</li>
+          <li>目标 <b>~$1.0M</b>，进高利差的优先层产品。</li>
+          <li>结算：单层 affiliate（满 30 天 + KYC 通过才 vest，提前退 clawback、去重；Oria 直接结算）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH5 -->
+  <div class="ch" id="ch5">
+    <div class="chhead"><span class="no">Oria · 5</span><h3>2C 投放（钱包）</h3></div>
+    <p class="lead">2C 不指望贡献大 AUM（约 80% 用户只带 20% 的钱），作用是<b>冲用户量、练投流、攒品牌</b>，为后续持牌经营铺路。</p>
+    <div class="cols">
+      <div class="c">
+        <span class="pill kyc">钱包钩子 + 漏斗</span>
+        <ul>
+          <li>以体验金暗示吸引用户先存钱（USD 稳定币持有 + 汇款/避险），<b>钱包本身不含理财=不需要牌照</b>。</li>
+          <li>存款达阈值再引导进 Oria 理财（钱包→理财合规桥：开 KYC 理财 vs 导入 OChain，机制待对齐）。</li>
+          <li>RWA 投流目前没有历史数据 → 本阶段就是拿测试数据 + 方法论。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="pill">投放 × 地理围栏</span>
+        <ul>
+          <li>渠道：<b>Meta / Google / TikTok</b>，只投可合规地区；<b>不投视频号/小红书</b>。</li>
+          <li>主力海外华人；兼顾拉美、东南亚、日本（离岸 + 反向招揽）。</li>
+          <li><b>排除中美税务居民；中美 IP 仅可看不可申购。</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH6 -->
+  <div class="ch" id="ch6">
+    <div class="chhead"><span class="no">Oria · 6</span><h3>泛生活达人营销（Lifestyle KOL）</h3></div>
+    <p class="lead">面向 Oria（KYC）的 2C 钱包 / 海外华人人群，用泛生活达人做内容获客。</p>
+    <div class="cols">
+      <div class="c">
+        <span class="pill">平台 · 口径</span>
+        <ul>
+          <li><b>平台</b>：YouTube / Instagram / TikTok / 海外华人圈层博主（<b>不投视频号 · 小红书</b>）。</li>
+          <li><b>口径</b>：去币圈化，讲美元理财 / 稳健收益 / 海外资产配置 / 避险；故事化、生活方式植入（海外华人"钱放哪、怎么对冲本币与通胀"的焦虑）；守合规红线（不 carry 保本 / 绝对化）。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="pill">打法 · 目标</span>
+        <ul>
+          <li>口播 + 留资型短视频（CTA 前置 · 体验金钩子）。</li>
+          <li>达人定向投流放大跑得好的素材。</li>
+          <li>CPA + 尾随按"入金且留存"结算 + 真实测评 / 开箱式信任内容。</li>
+          <li><b>目标</b>：入金用户数 + 留资 / 加微 + 品牌曝光（冲量、练方法论）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP: assets -->
+  <div class="group" id="assets"><div class="g">资产端</div><h2>资产生产与发行</h2></div>
+
+  <!-- CH7 -->
+  <div class="ch" id="ch7">
+    <div class="chhead"><span class="no">资产端 · 7</span><h3>资产接入与分层（墨西哥私募信贷）</h3></div>
+    <div class="cols">
+      <div class="c">
+        <span class="pill">供给盘</span>
+        <table>
+          <thead><tr><th>资产</th><th>状态/产能</th></tr></thead>
+          <tbody>
+            <tr><td>墨西哥私募信贷（集团自营/XYF）</td><td>$500k/月，已就位</td></tr>
+            <tr><td>美债 / 美元货基（活期）</td><td>额度不限，流动性打底</td></tr>
+            <tr><td>墨西哥手机分期</td><td>$50k，接入中</td></tr>
+            <tr><td>$20M 现金贷基金</td><td>pipeline，需尽调，不急</td></tr>
+          </tbody>
+        </table>
+        <div class="note"><b>产能错配：</b>90 天产不出 $7M 私募信贷（集团供给 3 个月 ~$1.5M）→ 机构钱先停美债活期（不限、流动），随供给爬坡再迁优先层，恰好匹配 treasury 流动性偏好。</div>
+      </div>
+      <div class="c">
+        <span class="pill">分层（两层）+ 首损</span>
+        <ul>
+          <li><b>优先 75% → 卖给投资人</b>（Treasury 与散户都在此层，受 25% 劣后保护，1 月期、高于纯美债）。</li>
+          <li><b>劣后 25% → 资产方自留首损</b>（先吸坏账、给优先层增信；确切形式与比例待调研细化）。</li>
+          <li>现金控制：集团自营视为全控、<b>七层防线暂缓</b>；外部资产（$20M 基金）接入时必补。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH8 -->
+  <div class="ch" id="ch8">
+    <div class="chhead"><span class="no">资产端 · 8</span><h3>产品矩阵</h3></div>
+    <p class="lead">把 Oria 从"单一产品发行方"升级成 <b>"精选 RWA 固收产品货架"</b>：既发自有资产，也引入已上链的知名第三方产品，给用户分散、可选的固收矩阵，同时提升可信度与停留价值。</p>
+    <div class="cards">
+      <div class="card"><h4>① 自有拳头产品</h4><p>1 个月期 LATAM 私募信贷优先层（受 25% 劣后保护、收益高于纯美债）——<b>差异化与利润核心</b>。</p></div>
+      <div class="card"><h4>② 代币化美债（稳健打底）</h4><p>T+0、流动性强的美元生息底仓，承接尚未配到私募信贷的资金。</p></div>
+      <div class="card"><h4>③ 引入已上链知名产品</h4><p><b>Apollo</b>（ACRED，代币化多元私募信贷基金）、<b>Figure</b>（代币化私募信贷/HELOC）等头部产品，精选货架、借大牌背书增信。</p></div>
+    </div>
+    <div class="note"><b>说明：</b>Apollo / Figure 属代币化<b>私募信贷</b>类，与代币化美债共同构成"美元固收货架"；上架方式（直接接入 / 做 feeder / 仅展示导流）待与各产品方及合规确认。<b>价值</b>：① 一站式货架提升粘性与客单；② 头部产品背书增强新平台信任；③ 自有高息产品作为主推与差异化锚点。</div>
+  </div>
+
+  <!-- CH9 -->
+  <div class="ch" id="ch9">
+    <div class="chhead"><span class="no">资产端 · 9</span><h3>EX.IO 发行占壳（"拉美消费信贷上链"的壳）</h3></div>
+    <p class="lead">主动在 <b>EX.IO（持牌交易所）</b>发行 Oria 自有资产，<b>抢占"拉美消费信贷上链"这个品类的壳/位</b>，后续持续往壳里装资产，全程走 EX.IO 全套持牌合规发行流程——省自建牌照、借持牌交易所的合规与曝光，<span class="hl">显著提升知名度与品类心智</span>（让"拉美消费信贷上链"≈ Oria）。</p>
+    <div class="cols">
+      <div class="c">
+        <span class="pill">为什么这么干</span>
+        <ul>
+          <li>借 EX.IO 全套合规发行流程，不必干等自建牌照。</li>
+          <li>上一个持牌交易所 = 信用背书 + 二级市场曝光。</li>
+          <li><b>先发占位</b>形成品类心智壁垒，后来者难在该标签下绕过我们。</li>
+          <li>给 treasury / 机构"已在持牌交易所发行"的信任证据，反哺资金端。</li>
+        </ul>
+      </div>
+      <div class="c">
+        <span class="pill">具体做法</span>
+        <ul>
+          <li>推进 EX.IO 的 KYB（巴拿马主体已提交）至通过。</li>
+          <li>发行首个产品（30 天 / 1 月期 LATAM 私募信贷优先层）上架。</li>
+          <li><b>占壳</b>：以可持续扩容的发行系列上线，后续把手机分期、$20M 基金、更多 SOFOM 持续装进同一个壳。</li>
+          <li>全套流程：KYB → 资产尽调/审核 → 合规发行/上架 → 二级市场可见。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note open"><b>待对齐 / 风险：</b>EX.IO 的发行条款、费用与审核周期；"占壳"的独家性能否锁定；二级市场流动性与做市；与无许可 OChain 版的关系（同一资产两个发行/分销层如何并存）。自有牌照 HK → SG → JP 仍是更长期后手。<br><span style="color:var(--gray)">（前期无牌过渡仍成立：BVI 离岸发行 + DeFi 无许可 + 反向招揽 + 仅专业/合格投资者 + 中美围栏；具体定性须法务确认。）</span></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="kicker" style="color:var(--lime);font-size:12px;letter-spacing:3px;font-weight:700">Oria · X Financial / 小赢科技</div>
+    <h2 style="margin-top:8px">Grow <span>Boundlessly.</span></h2>
+    <p>Institutional-grade Investing, for everyone.<br>把机构级资产，做成人人够得着的稳健收益。</p>
+    <div class="small">2026 Q3 运营规划 · 团队同步 · oria.xyz</div>
+  </div>
+
+</div>
+</body>
+</html>
